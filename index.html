@@ -58,7 +58,7 @@ p{line-height:1.5;margin:6px 0}
  }
  window.addEventListener('error',function(e){report(e.message,e.filename,e.lineno,e.colno);});
  window.addEventListener('unhandledrejection',function(e){report(String(e.reason||e));});
- window.addEventListener('load',function(){setTimeout(function(){var c=document.getElementById('c');if(c){var x=c.getContext('2d');var p=x&&x.getImageData(10,10,1,1).data;if(p&&p[1]>100&&p[0]<100){report('The game script did not draw the field. The script may have failed before startup.');}}},1800);});
+ window.addEventListener('load',function(){setTimeout(function(){var c=document.getElementById('c');if(c){var x=c.getContext('2d');var p=x&&x.getImageData(10,10,1,1).data;if(p&&(p[3]===0||(p[1]>100&&p[0]<100))){report('The game canvas is still blank or showing its fallback background. Check whether the game script executed and draw() ran.');}}},1800);});
 })();
 </script>
 <script>
