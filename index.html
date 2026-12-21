@@ -273,6 +273,13 @@ function draw(){
   const run=G.phase==='live'||G.phase==='ball'||G.phase==='yac',E=[];
   defs.forEach((d,i)=>{const q=S(d.x,d.y);E.push([q[0],q[1],0,q[2],run,0,0,100+i])});
   recs.forEach((r,i)=>{const p=G.phase==='pre'?[r.sx,r.sy]:rp(r,T);if(G.phase==='yac'&&car&&Math.abs(p[0]-car.x)<3&&Math.abs(p[1]-car.y)<3)return;const q=S(p[0],p[1]);E.push([q[0],q[1],1,q[2],run,0,G.phase==='live'?(aim===i?2:1):0,20+i])});
+  // Five offensive linemen and two backfield players complete the 11-player offense.
+  for(let i=0;i<5;i++){const wx=70+i*55,q=S(wx,L+45);E.push([q[0],q[1],2,q[2],run,0,0,300+i])}
+  for(let i=0;i<2;i++){const wx=125+i*90,q=S(wx,L+82);E.push([q[0],q[1],2,q[2],run,0,0,310+i])}
+  // Five defensive front-seven players plus four secondary players supplement the six active defenders.
+  for(let i=0;i<5;i++){const wx=70+i*55,q=S(wx,L-12);E.push([q[0],q[1],0,q[2],run,0,0,320+i])}
+  for(let i=0;i<4;i++){const wx=35+i*90,q=S(wx,L-105);E.push([q[0],q[1],0,q[2],run,0,0,330+i])}
+
   if(G.phase==='yac'){const q=S(car.x,car.y);E.push([q[0],q[1],car.qb?2:1,q[2],1,1,0,car.qb?7:(car.id??20)])}else{const q=S(qb.x,qb.y);E.push([q[0],q[1],2,q[2],run,0,0,7])}
   E.sort((a,b)=>a[1]-b[1]).forEach(e=>P(e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]));
   if(ball&&G.phase==='ball'){const q=S(ball.x,ball.y),f=Math.min(1,ball.t/ball.tf),h=Math.sin(f*Math.PI)*23;X.fillStyle='rgba(0,0,0,.3)';X.beginPath();X.ellipse(q[0],q[1]+5,7,3,0,0,Math.PI*2);X.fill();X.save();X.translate(q[0],q[1]-h);X.rotate(-.5);X.fillStyle='#8a4b1f';X.beginPath();X.ellipse(0,0,9,5,0,0,Math.PI*2);X.fill();X.strokeStyle='#f4e4c5';X.lineWidth=1.2;X.beginPath();X.moveTo(-4,0);X.lineTo(4,0);X.stroke();X.restore()}
