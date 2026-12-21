@@ -292,8 +292,8 @@ function draw(){
   if(G.phase==='dead'&&G.msg){X.fillStyle='rgba(8,12,24,.85)';X.fillRect(70,H/2-34,W-140,68);X.fillStyle='#ffb703';X.font='11px "Press Start 2P",monospace';X.textAlign='center';G.msg.split(' · ').forEach((t,i,a)=>X.fillText(t,W/2,H/2-8+i*20+(a.length===1?8:0)))}
  }
 }
-function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;at+=dt;step(dt);
+function loop(t){try{const dt=Math.min(.033,(t-last)/1000||0);last=t;at+=dt;step(dt);
  if(G&&G.phase!=='over'){const targetY=G.phase==='ball'?ball.y:G.phase==='yac'&&car?car.y:qb.y;const desired=targetY;cam+=(desired-cam)*.12}
- draw();requestAnimationFrame(loop)}
-career=loadCareer();if(career)hub();else newCareer();requestAnimationFrame(loop);
+ draw();requestAnimationFrame(loop)}catch(e){const box=document.getElementById('fatal-debug')||document.createElement('pre');box.id='fatal-debug';box.style.cssText='position:fixed;z-index:999999;inset:8px;background:#111827;color:#fff;border:3px solid #ef4444;padding:18px;white-space:pre-wrap;overflow:auto;font:14px/1.5 monospace';box.textContent='GRIDIRON LOOP ERROR\\n'+(e&&e.stack?e.stack:String(e));if(!box.parentNode)document.body.appendChild(box);console.error(e)}}
+try{career=loadCareer();if(career)hub();else newCareer();requestAnimationFrame(loop)}catch(e){const box=document.getElementById('fatal-debug')||document.createElement('pre');box.id='fatal-debug';box.style.cssText='position:fixed;z-index:999999;inset:8px;background:#111827;color:#fff;border:3px solid #ef4444;padding:18px;white-space:pre-wrap;overflow:auto;font:14px/1.5 monospace';box.textContent='GRIDIRON STARTUP ERROR\\n'+(e&&e.stack?e.stack:String(e));if(!box.parentNode)document.body.appendChild(box);console.error(e)};
 </script></body></html>
