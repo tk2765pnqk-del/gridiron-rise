@@ -168,9 +168,11 @@ C.onpointerup=C.onpointercancel=e=>{
  const p=ptrs[e.pointerId];delete ptrs[e.pointerId];if(!p||!G)return;
  const dx=p.x-p.x0,dy=p.y-p.y0,m=Math.hypot(dx,dy);
  if(G.phase==='live'){
-  if(p.z==='R'&&m>=18){const assisted=pickAim(dx,dy);if(assisted>=0)throwTo(assisted)}
-  else if(m<12){let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[1],q[0]-18,p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
- }else if(G.phase==='yac'&&p.z==='R'&&m>=12&&jcd<=0){juke=.38;jcd=1.1;jd=dx===0?(car.x<175?1:-1):Math.sign(dx);car.x=Math.max(10,Math.min(338,car.x+Math.sign(dx||1)*20))}
+  if(p.z==='L'&&m>=8){qb.y=Math.max(110,Math.min(1090,qb.y+dx*.42));qb.x=Math.max(12,Math.min(338,qb.x+dy*.42))}
+  else if(p.z==='R'&&m>=18){const assisted=pickAim(dx,dy);if(assisted>=0)throwTo(assisted)}
+  else if(m<12){let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[1],q[0],p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
+ }else if(G.phase==='yac'&&p.z==='L'&&m>=8){car.y=Math.max(110,Math.min(1090,car.y+dx*.42));car.x=Math.max(10,Math.min(338,car.x+dy*.42))}
+ else if(G.phase==='yac'&&p.z==='R'&&m>=12&&jcd<=0){juke=.38;jcd=1.1;jd=dx===0?(car.x<175?1:-1):Math.sign(dy||dx);car.x=Math.max(10,Math.min(338,car.x+Math.sign(dy||1)*20))}
  aim=-1;
 };
 function P(x,y,tm,f,run,hasBall,hl,id){
