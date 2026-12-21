@@ -77,7 +77,7 @@ corners:[[-120,[[0,-120],[-45,-80]]],[120,[[0,-120],[45,-80]]],[0,[[0,-50],[0,-1
 outs:[[-130,[[0,-60],[-70,0]]],[130,[[0,-60],[70,0]]],[0,[[0,-100],[30,-40]],20]]};
 const NAMES={quick:['Hitches','short'],balanced:['Mesh','medium'],deep:['Bombs','deep'],slants:['Slants','quick'],corners:['Corners','medium-deep'],outs:['Outs','sideline']};
 let at=0,aim=-1,juke=0,jcd=0,jd=1;const ptrs={};
-const S=(x,y)=>{const depth=Math.max(0,Math.min(1,x/350)),scale=.82+depth*.22;return[320+(y-cam)*.62,160+(x-175)*.66,scale]};
+const S=(x,y)=>{const depth=Math.max(0,Math.min(1,x/350)),scale=.48+depth*.08;return[320+(y-cam)*.62,160+(x-175)*.66,scale]};
 function sv(z){for(const k in ptrs){const p=ptrs[k];if(p.z===z){const dx=p.x-p.x0,dy=p.y-p.y0,m=Math.hypot(dx,dy),c=Math.min(1,m/45);return m>6?{x:dx/m*c,y:dy/m*c,m,dx,dy,p}:{x:0,y:0,m,dx,dy,p}}}return null}
 let career,G,cam=0,pd=null,last=0,lastPlay='quick';
 let recs=[],defs=[],qb,ball,car,T=0,L=0,dead=0,after=null;
@@ -195,7 +195,7 @@ function P(x,y,tm,f,run,hasBall,hl,id){
  const qb=tm===2,rec=tm===1,jersey=qb?'#e7a900':rec?'#c83f50':'#24436f',trim=qb?'#8f5a00':rec?'#84263a':'#142b4c',helmet=qb?'#d79a00':rec?'#e7edf4':'#172b4c';
  const phase=at*9+seed*.71,cycle=Math.sin(phase),swing=run?cycle:Math.sin(phase)*.12,lift=run?Math.max(0,Math.cos(phase))*3:0;
  const armL=run?Math.sin(phase+Math.PI)*8:(hasBall?-10:0),armR=run?Math.sin(phase)*8:(hasBall?9:0);
- X.save();X.translate(x,y);X.scale(f*.92,f*.92);
+ X.save();X.translate(x,y);X.scale(f*.72,f*.72);
  // Ground shadow and cleats
  X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(0,6,19,6,0,0,Math.PI*2);X.fill();
  // Legs: articulated thighs, socks and cleats
