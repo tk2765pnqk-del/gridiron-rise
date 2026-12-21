@@ -2,15 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Gridiron Rise</title>
 <meta name="claude:search" content="Retro-style American football career game. You play quarterback from freshman year of high school, earn star ratings across four games a season, collect college scholarship offers, and commit. Pixel-art, touch controls: tap receivers to throw, drag to move and steer. Similar to Retro Bowl.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <style>
 :root{--bg:#e9e6dc;--ink:#14192b;--pn:#fbf9f2;--ac:#c77700;--mu:#5b6075;--ln:#c9c5b6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--ink:#eef0f7;--pn:#171e33;--ac:#ffb703;--mu:#9aa2bd;--ln:#2a3354}}
 :root[data-theme="dark"]{--bg:#0d1220;--ink:#eef0f7;--pn:#171e33;--ac:#ffb703;--mu:#9aa2bd;--ln:#2a3354}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-#app{width:100vw;max-width:none;height:100dvh;min-height:100%;margin:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+html,body{width:100%;height:100%;min-height:100%;margin:0;padding:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{position:fixed;inset:0;overscroll-behavior:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;pointer-events:none}
+#app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;min-height:0;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
 .px{font-family:"Press Start 2P","Courier New",monospace}
 #hud{padding:10px 12px;font-size:10px;line-height:1.5;display:flex;justify-content:space-between;gap:8px;background:var(--pn);border-bottom:2px solid var(--ln)}
 #hud b{color:var(--ac)}
@@ -32,8 +35,8 @@ button small{display:block;color:var(--mu);font-size:11px;margin-top:2px}
 #ov button.sch{margin-top:8px;text-align:left}
 p{line-height:1.5;margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-#stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:#0b1a10;position:relative;overflow:hidden}
-#stage canvas{flex:none;width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:fill;image-rendering:pixelated}
+#stage{flex:1 1 auto;min-height:0;min-width:0;width:100%;height:100%;display:flex;align-items:stretch;justify-content:stretch;background:#2f8f46;position:relative;overflow:hidden}
+#stage canvas{flex:1 1 100%;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:unset;object-fit:fill;image-rendering:pixelated;touch-action:none}
 #pc{position:absolute;left:0;right:0;bottom:0;display:none;gap:8px;padding:22px 8px 8px;overflow-x:auto;background:linear-gradient(transparent,rgba(5,8,16,.93) 35%)}
 .card{flex:0 0 112px;background:#171e33;color:#eef0f7;border-color:#2a3354;padding:6px;text-align:center}.card b{display:block;font-size:13px}.card small{color:#9aa2bd}
 #rot{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;text-align:center;padding:30px;font-size:12px;line-height:2}
