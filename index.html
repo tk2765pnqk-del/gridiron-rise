@@ -74,7 +74,7 @@ corners:[[-120,[[0,-120],[-45,-80]]],[120,[[0,-120],[45,-80]]],[0,[[0,-50],[0,-1
 outs:[[-130,[[0,-60],[-70,0]]],[130,[[0,-60],[70,0]]],[0,[[0,-100],[30,-40]],20]]};
 const NAMES={quick:['Hitches','short'],balanced:['Mesh','medium'],deep:['Bombs','deep'],slants:['Slants','quick'],corners:['Corners','medium-deep'],outs:['Outs','sideline']};
 let at=0,aim=-1,juke=0,jcd=0,jd=1;const ptrs={};
-const S=(x,y)=>{const depth=Math.max(0,Math.min(1,x/350)),scale=.82+depth*.22;return[160+(x-175)*.66,320+(y-cam)*.62,scale]};
+const S=(x,y)=>{const depth=Math.max(0,Math.min(1,x/350)),scale=.82+depth*.22;return[320+(y-cam)*.62,160+(x-175)*.66,scale]};
 function sv(z){for(const k in ptrs){const p=ptrs[k];if(p.z===z){const dx=p.x-p.x0,dy=p.y-p.y0,m=Math.hypot(dx,dy),c=Math.min(1,m/45);return m>6?{x:dx/m*c,y:dy/m*c,m,dx,dy,p}:{x:0,y:0,m,dx,dy,p}}}return null}
 let career,G,cam=0,pd=null,last=0,lastPlay='quick';
 let recs=[],defs=[],qb,ball,car,T=0,L=0,dead=0,after=null;
@@ -182,7 +182,7 @@ C.onpointerup=C.onpointercancel=e=>{
  if(G.phase==='live'){
   if(p.z==='L'&&m>=8){qb.y=Math.max(110,Math.min(1090,qb.y+dx*.42));qb.x=Math.max(12,Math.min(338,qb.x+dy*.42))}
   else if(p.z==='R'&&m>=18){const assisted=pickAim(dx,dy);if(assisted>=0)throwTo(assisted)}
-  else if(m<12){let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[1],q[0],p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
+  else if(m<12){let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[0],q[1],p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
  }else if(G.phase==='yac'&&p.z==='L'&&m>=8){car.y=Math.max(110,Math.min(1090,car.y+dx*.42));car.x=Math.max(10,Math.min(338,car.x+dy*.42))}
  else if(G.phase==='yac'&&p.z==='R'&&m>=12&&jcd<=0){juke=.38;jcd=1.1;jd=dx===0?(car.x<175?1:-1):Math.sign(dy||dx);car.x=Math.max(10,Math.min(338,car.x+Math.sign(dy||1)*20))}
  aim=-1;
