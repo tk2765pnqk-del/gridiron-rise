@@ -50,6 +50,18 @@ p{line-height:1.5;margin:6px 0}
 <div id="rot" class="px">Turn your phone sideways to play</div>
 </div>
 <script>
+(function(){
+ function report(message,source,line,column){
+  var box=document.getElementById('fatal-debug');
+  if(!box){box=document.createElement('pre');box.id='fatal-debug';box.style.cssText='position:fixed;z-index:99999;inset:8px;background:#111827;color:#fff;border:3px solid #ef4444;padding:18px;white-space:pre-wrap;overflow:auto;font:14px/1.5 monospace';document.body.appendChild(box);}
+  box.textContent='GRIDIRON RISE ERROR\\n'+message+'\\n'+(source||'')+'\\nLine '+(line||'?')+', column '+(column||'?')+'\\nPlease send a screenshot of this message.';
+ }
+ window.addEventListener('error',function(e){report(e.message,e.filename,e.lineno,e.colno);});
+ window.addEventListener('unhandledrejection',function(e){report(String(e.reason||e));});
+ window.addEventListener('load',function(){setTimeout(function(){var c=document.getElementById('c');if(c){var x=c.getContext('2d');var p=x&&x.getImageData(10,10,1,1).data;if(p&&p[1]>100&&p[0]<100){report('The game script did not draw the field. The script may have failed before startup.');}}},1800);});
+})();
+</script>
+<script>
 const $=id=>document.getElementById(id),C=$('c'),X=C.getContext('2d'),W=640,H=320,PIXEL_DENSITY=2;C.width=W*PIXEL_DENSITY;C.height=H*PIXEL_DENSITY;X.setTransform(PIXEL_DENSITY,0,0,PIXEL_DENSITY,0,0);
 const YR=['Freshman','Sophomore','Junior','Senior'];
 const ON=['Eastside Eagles','Mill Creek Miners','Harbor Prep','Central Titans','Ridge Hawks','Oak Valley Owls','Westbrook Wolves','North Pines','Cedar Falls','Lincoln Lions','Bay City Gulls','Redstone','Metro Prep','Stonegate','Blackwater','Valley Forge'];
