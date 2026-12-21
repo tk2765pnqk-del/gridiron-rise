@@ -54,10 +54,13 @@ p{line-height:1.5;margin:6px 0}
  function report(message,source,line,column){
   var box=document.getElementById('fatal-debug');
   if(!box){box=document.createElement('pre');box.id='fatal-debug';box.style.cssText='position:fixed;z-index:99999;inset:8px;background:#111827;color:#fff;border:3px solid #ef4444;padding:18px;white-space:pre-wrap;overflow:auto;font:14px/1.5 monospace';document.body.appendChild(box);}
-  box.textContent='GRIDIRON RISE ERROR\\n'+message+'\\n'+(source||'')+'\\nLine '+(line||'?')+', column '+(column||'?')+'\\nPlease send a screenshot of this message.';
+  var detail=message;
+  if(message&&message.stack)detail+='\\n'+message.stack;
+  box.textContent='GRIDIRON RISE ERROR\\n'+detail+'\\n'+(source||'(no source filename supplied by Safari)')+'\\nLine '+(line||'?')+', column '+(column||'?')+'\\nPlease send a screenshot of this message.';
  }
- window.addEventListener('error',function(e){report(e.message,e.filename,e.lineno,e.colno);});
- window.addEventListener('unhandledrejection',function(e){report(String(e.reason||e));});
+ window.onerror=function(message,source,line,column,error){report(error&&error.stack?error.stack:message,source,line,column);return false;};
+ window.addEventListener('error',function(e){report(e.error&&e.error.stack?e.error.stack:e.message,e.filename,e.lineno,e.colno);});
+ window.addEventListener('unhandledrejection',function(e){var r=e.reason;report(r&&r.stack?r.stack:String(r||e));});
  window.addEventListener('load',function(){setTimeout(function(){var c=document.getElementById('c');if(c){var x=c.getContext('2d');var p=x&&x.getImageData(10,10,1,1).data;if(p&&(p[3]===0||(p[1]>100&&p[0]<100))){report('The game canvas is still blank or showing its fallback background. Check whether the game script executed and draw() ran.');}}},1800);});
 })();
 </script>
