@@ -161,16 +161,16 @@ function post(){const S=G.st,g=grade(),before=offers(),d=(g.r-60)/200*(.8+.2*G.o
  ${gain.map(s=>`<p>New offer: <b>${s}</b></p>`).join('')}${lost.map(s=>`<p>Offer pulled: ${s}</p>`).join('')}
  <button class="go" onclick="hub()">${career.year>3?'Choose your school':'Continue'}</button>`)}
 function pt(e){const r=C.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-// Retro Bowl-style touch input: no on-screen sticks. Swipe to pass; tap a receiver to target.
-C.onpointerdown=e=>{const[x,y]=pt(e);C.setPointerCapture(e.pointerId);ptrs[e.pointerId]={x0:x,y0:y,x,y}};
+// Retro Bowl-style touch input: left-side drag moves the QB/runner; right-side swipe passes or jukes. No virtual sticks.
+C.onpointerdown=e=>{const[x,y]=pt(e);C.setPointerCapture(e.pointerId);ptrs[e.pointerId]={x0:x,y0:y,x,y,z:x<W/2?'L':'R'}};
 C.onpointermove=e=>{const p=ptrs[e.pointerId];if(p)[p.x,p.y]=pt(e)};
 C.onpointerup=C.onpointercancel=e=>{
  const p=ptrs[e.pointerId];delete ptrs[e.pointerId];if(!p||!G)return;
  const dx=p.x-p.x0,dy=p.y-p.y0,m=Math.hypot(dx,dy);
  if(G.phase==='live'){
-  if(m>=18){const assisted=pickAim(dx,dy);if(assisted>=0)throwTo(assisted);else{qb.x=Math.max(12,Math.min(338,qb.x+dx*.42));qb.y=Math.max(95,Math.min(L+75,qb.y+dy*.28));}}
-  else{let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[1],q[0]-18,p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
- }else if(G.phase==='yac'&&m>=12&&jcd<=0){juke=.38;jcd=1.1;jd=dx===0?(car.x<175?1:-1):Math.sign(dx);car.x=Math.max(10,Math.min(338,car.x+Math.sign(dx||1)*20))}
+  if(p.z==='R'&&m>=18){const assisted=pickAim(dx,dy);if(assisted>=0)throwTo(assisted)}
+  else if(m<12){let b=90,bi=-1;recs.forEach((r,i)=>{const q=S(...rp(r,T)),k=dist(q[1],q[0]-18,p.x,p.y);if(k<b){b=k;bi=i}});if(bi>=0)throwTo(bi)}
+ }else if(G.phase==='yac'&&p.z==='R'&&m>=12&&jcd<=0){juke=.38;jcd=1.1;jd=dx===0?(car.x<175?1:-1):Math.sign(dx);car.x=Math.max(10,Math.min(338,car.x+Math.sign(dx||1)*20))}
  aim=-1;
 };
 function P(x,y,tm,f,run,hasBall,hl,id){
@@ -183,7 +183,7 @@ function P(x,y,tm,f,run,hasBall,hl,id){
  const helmet=isQB?'#e4a900':isReceiver?'#e5e9f0':'#172a4a';
  const number=isQB?'7':String(10+(seed%80));
  const phase=at*13+(seed%11),stride=run?Math.sin(phase)*3.5:0,bob=run?Math.abs(Math.sin(phase))*2:0;
- X.save();X.translate(Math.round(x),Math.round(y+bob));X.scale(f*.92,.92);
+ X.save();X.translate(Math.round(x),Math.round(y+bob));X.scale(f*.92,f*.92);
  X.fillStyle='rgba(0,0,0,.32)';X.beginPath();X.ellipse(0,1,15,4,0,0,Math.PI*2);X.fill();
  X.fillStyle='#111827';X.fillRect(-9+stride,-9,8,7);X.fillRect(2-stride,-9,8,7);
  X.fillStyle='#d9e0ea';X.fillRect(-8+stride,-14,7,6);X.fillRect(2-stride,-14,7,6);
