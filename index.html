@@ -50,7 +50,7 @@ p{line-height:1.5;margin:6px 0}
 <div id="rot" class="px">Turn your phone sideways to play</div>
 </div>
 <script>
-const $=id=>document.getElementById(id),C=$('c'),X=C.getContext('2d'),W=640,H=320;C.width=W;C.height=H;
+const $=id=>document.getElementById(id),C=$('c'),X=C.getContext('2d'),W=640,H=320,PIXEL_DENSITY=2;C.width=W*PIXEL_DENSITY;C.height=H*PIXEL_DENSITY;X.setTransform(PIXEL_DENSITY,0,0,PIXEL_DENSITY,0,0);
 const YR=['Freshman','Sophomore','Junior','Senior'];
 const ON=['Eastside Eagles','Mill Creek Miners','Harbor Prep','Central Titans','Ridge Hawks','Oak Valley Owls','Westbrook Wolves','North Pines','Cedar Falls','Lincoln Lions','Bay City Gulls','Redstone','Metro Prep','Stonegate','Blackwater','Valley Forge'];
 const SCH=[['Northgate State',2.6,6,'Small program'],['Lakeview Tech',3,6,'Small program'],['Ironwood U',3.3,8,'Mid-major'],['Crimson Valley',3.7,8,'Mid-major'],['Bayline University',4,10,'Big conference'],['Summit Ridge',4.3,10,'Big conference'],['Capital City',4.6,12,'Elite'],['Gulf Coast A&M',4.8,12,'Elite']];
@@ -174,24 +174,34 @@ C.onpointerup=C.onpointercancel=e=>{
  aim=-1;
 };
 function P(x,y,tm,f,run,hasBall,hl,id){
- const seed=Math.abs(Number.isFinite(id)?id:Math.floor(x*7+y*13)),skins=['#8b5438','#b97750','#e0ad7b','#f0c99d','#6d402f'],skin=skins[seed%skins.length];
- const isQB=tm===2,isReceiver=tm===1,jersey=isQB?'#f4b400':isReceiver?'#d94458':'#263b66',trim=isQB?'#17233e':isReceiver?'#f7f1df':'#8fc5ff',helmet=isQB?'#f7c744':isReceiver?'#e7eaf0':'#18243f',num=isQB?'7':String(10+(seed%80));
- const phase=at*15+(seed%9),stride=run?Math.sin(phase)*3.2:0,bob=run?Math.abs(Math.sin(phase))*1.6:0;
- X.save();X.translate(Math.round(x),Math.round(y+bob));X.scale(f*.9,.9);
- X.fillStyle='rgba(0,0,0,.32)';X.beginPath();X.ellipse(0,1,13,4,0,0,Math.PI*2);X.fill();
- X.fillStyle='#101827';X.fillRect(-8+stride,-7,7,6);X.fillRect(1-stride,-7,7,6);
- X.fillStyle=isQB?'#eee9d9':'#d7dce8';X.fillRect(-7+stride,-12,6,6);X.fillRect(2-stride,-12,6,6);
- X.fillStyle=jersey;X.fillRect(-10,-29,20,18);X.fillStyle=trim;X.fillRect(-10,-29,20,3);X.fillRect(-11,-25,3,7);X.fillRect(8,-25,3,7);
- X.fillStyle=skin;X.fillRect(-13,-26,4,11);X.fillRect(9,-26,4,11);
- X.fillStyle='#fff';X.font='bold 7px monospace';X.textAlign='center';X.fillText(num,0,-17);
- X.fillStyle=skin;X.fillRect(-3,-34,6,6);X.fillRect(-6,-42,12,10);
- X.fillStyle=helmet;X.fillRect(-8,-45,16,10);X.fillRect(-6,-48,12,4);X.fillRect(4,-41,5,4);
- X.fillStyle=trim;X.fillRect(-7,-40,14,2);
- X.strokeStyle='#101827';X.lineWidth=1.5;X.beginPath();X.moveTo(5,-41);X.lineTo(10,-39);X.lineTo(10,-34);X.moveTo(5,-38);X.lineTo(10,-37);X.stroke();
- X.fillStyle=jersey;X.fillRect(-13,-29,5,6);X.fillRect(8,-29,5,6);
- X.fillStyle='#f4f1e8';X.fillRect(-14,-17,5,4);X.fillRect(9,-17,5,4);
- if(hasBall){X.save();X.translate(14,-21);X.rotate(-.35);X.fillStyle='#8a4b1f';X.beginPath();X.ellipse(0,0,7,3.5,0,0,Math.PI*2);X.fill();X.strokeStyle='#f4e4c5';X.lineWidth=1;X.beginPath();X.moveTo(-2,0);X.lineTo(2,0);X.stroke();X.restore()}
- if(hl){X.strokeStyle=hl>1?'#fff':'#ffcf33';X.lineWidth=2;X.beginPath();X.arc(0,-24,18,0,Math.PI*2);X.stroke();X.fillStyle='#fff';X.beginPath();X.moveTo(-4,-56);X.lineTo(4,-56);X.lineTo(0,-50);X.fill()}
+ const seed=Math.abs(Number.isFinite(id)?id:Math.floor(x*7+y*13));
+ const skins=['#70432f','#95583b','#bd805b','#e2ad82','#f0c7a1'],skin=skins[seed%skins.length];
+ const isQB=tm===2,isReceiver=tm===1;
+ const jersey=isQB?'#f4b400':isReceiver?'#c83f50':'#243b68';
+ const dark=isQB?'#9b6500':isReceiver?'#812638':'#142746';
+ const light=isQB?'#ffe078':isReceiver?'#ff9aa2':'#9bc8ff';
+ const helmet=isQB?'#e4a900':isReceiver?'#e5e9f0':'#172a4a';
+ const number=isQB?'7':String(10+(seed%80));
+ const phase=at*13+(seed%11),stride=run?Math.sin(phase)*3.5:0,bob=run?Math.abs(Math.sin(phase))*2:0;
+ X.save();X.translate(Math.round(x),Math.round(y+bob));X.scale(f*.92,.92);
+ X.fillStyle='rgba(0,0,0,.32)';X.beginPath();X.ellipse(0,1,15,4,0,0,Math.PI*2);X.fill();
+ X.fillStyle='#111827';X.fillRect(-9+stride,-9,8,7);X.fillRect(2-stride,-9,8,7);
+ X.fillStyle='#d9e0ea';X.fillRect(-8+stride,-14,7,6);X.fillRect(2-stride,-14,7,6);
+ X.fillStyle=isQB?'#f4f0e5':'#e7ebf2';X.fillRect(-10,-19,20,8);X.fillStyle=dark;X.fillRect(-10,-20,20,3);
+ X.fillStyle=jersey;X.fillRect(-11,-37,22,18);X.fillStyle=dark;X.fillRect(-11,-37,22,3);
+ X.fillStyle=light;X.fillRect(-12,-34,3,7);X.fillRect(9,-34,3,7);
+ X.fillStyle=jersey;X.fillRect(-14,-36,6,9);X.fillRect(8,-36,6,9);
+ X.fillStyle=skin;X.fillRect(-14,-28,4,9);X.fillRect(10,-28,4,9);
+ X.fillStyle='#f1f3f6';X.fillRect(-15,-21,5,4);X.fillRect(10,-21,5,4);
+ X.font='bold 9px monospace';X.textAlign='center';X.textBaseline='middle';X.lineWidth=2;X.strokeStyle=dark;X.strokeText(number,0,-28);X.fillStyle='#fff';X.fillText(number,0,-28);
+ X.fillStyle=skin;X.fillRect(-4,-42,8,7);X.fillRect(-6,-51,12,10);
+ X.fillStyle=dark;X.fillRect(-5,-47,10,2);
+ X.fillStyle=helmet;X.fillRect(-9,-55,18,12);X.fillRect(-7,-59,14,5);
+ X.fillStyle=light;X.fillRect(-7,-55,14,2);X.fillRect(-10,-50,3,5);
+ X.fillStyle=dark;X.fillRect(7,-51,4,5);X.fillRect(-5,-44,10,2);
+ X.strokeStyle='#dce5ef';X.lineWidth=1.8;X.beginPath();X.moveTo(5,-49);X.lineTo(12,-47);X.lineTo(12,-41);X.moveTo(5,-45);X.lineTo(11,-44);X.moveTo(8,-49);X.lineTo(8,-42);X.stroke();
+ if(hasBall){X.save();X.translate(16,-26);X.rotate(-.35);X.fillStyle='#8b4b22';X.beginPath();X.ellipse(0,0,8,4,0,0,Math.PI*2);X.fill();X.strokeStyle='#f4e4c5';X.lineWidth=1;X.beginPath();X.moveTo(-3,0);X.lineTo(3,0);X.stroke();X.restore()}
+ if(hl){X.strokeStyle=hl>1?'#fff':'#ffcf33';X.lineWidth=2;X.beginPath();X.arc(0,-31,22,0,Math.PI*2);X.stroke();X.fillStyle='#fff';X.beginPath();X.moveTo(-4,-65);X.lineTo(4,-65);X.lineTo(0,-59);X.fill()}
  X.restore();
 }
 function draw(){
