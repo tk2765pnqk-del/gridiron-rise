@@ -236,7 +236,7 @@ function draw(){
  X.save();X.beginPath();X.rect(left,top,right-left,bottom-top);X.clip();
  // Mowing stripes run in the direction of play.
  for(let x=left;x<right;x+=47){X.fillStyle=(Math.floor((x-left)/47)%2)?'rgba(255,255,255,.045)':'rgba(0,0,0,.055)';X.fillRect(x,top,47,bottom-top)}
- const sx=wy=>left+((wy-cam+550)/1100)*(right-left);
+ const sx=wy=>320+(wy-cam)*.62;
  // End zones on both ends.
  X.fillStyle='#194b91';X.fillRect(left,top,sx(100)-left,bottom-top);
  X.fillStyle='#8c263c';X.fillRect(sx(1000),top,right-sx(1000),bottom-top);
