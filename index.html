@@ -278,7 +278,7 @@ function draw(){
   for(let i=0;i<2;i++){const wx=125+i*90,q=S(wx,L+82);E.push([q[0],q[1],2,q[2],run,0,0,310+i])}
   // Five defensive front-seven players plus four secondary players supplement the six active defenders.
   for(let i=0;i<5;i++){const wx=70+i*55,q=S(wx,L-12);E.push([q[0],q[1],0,q[2],run,0,0,320+i])}
-  for(let i=0;i<4;i++){const wx=35+i*90,q=S(wx,L-105);E.push([q[0],q[1],0,q[2],run,0,0,330+i])}
+  for(let i=0;i<0;i++){const wx=35+i*90,q=S(wx,L-105);E.push([q[0],q[1],0,q[2],run,0,0,330+i])}
 
   if(G.phase==='yac'){const q=S(car.x,car.y);E.push([q[0],q[1],car.qb?2:1,q[2],1,1,0,car.qb?7:(car.id??20)])}else{const q=S(qb.x,qb.y);E.push([q[0],q[1],2,q[2],run,0,0,7])}
   E.sort((a,b)=>a[1]-b[1]).forEach(e=>P(e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]));
